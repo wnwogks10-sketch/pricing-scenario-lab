@@ -1,0 +1,12 @@
+{
+  "baseline_orders": 1000,
+  "baseline_price": 100000,
+  "proposed_price": 110000,
+  "unit_variable_cost": 60000,
+  "additional_period_cost": 0,
+  "decline_rates": [
+    0.05,
+    0.1,
+    0.2
+  ]
+}

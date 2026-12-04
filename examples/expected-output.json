@@ -1,0 +1,36 @@
+{
+  "baseline_revenue": 100000000,
+  "baseline_contribution": 40000000,
+  "orders_to_preserve_contribution_after_extra_cost": 800.0,
+  "maximum_decline_to_preserve_contribution": 0.19999999999999996,
+  "maximum_decline_to_preserve_revenue": 0.09090909090909094,
+  "scenarios": [
+    {
+      "decline_rate": 0.05,
+      "expected_orders": 950.0,
+      "revenue": 104500000.0,
+      "contribution": 47500000.0,
+      "revenue_delta": 4500000.0,
+      "contribution_delta_before_extra_cost": 7500000.0,
+      "incremental_effect_after_extra_cost": 7500000.0
+    },
+    {
+      "decline_rate": 0.1,
+      "expected_orders": 900.0,
+      "revenue": 99000000.0,
+      "contribution": 45000000.0,
+      "revenue_delta": -1000000.0,
+      "contribution_delta_before_extra_cost": 5000000.0,
+      "incremental_effect_after_extra_cost": 5000000.0
+    },
+    {
+      "decline_rate": 0.2,
+      "expected_orders": 800.0,
+      "revenue": 88000000.0,
+      "contribution": 40000000.0,
+      "revenue_delta": -12000000.0,
+      "contribution_delta_before_extra_cost": 0.0,
+      "incremental_effect_after_extra_cost": 0.0
+    }
+  ]
+}
