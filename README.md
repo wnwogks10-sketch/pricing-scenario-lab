@@ -4,15 +4,31 @@ Compare a proposed price change with several order-volume assumptions. The tool 
 
 ## Quick start
 
+### Browser calculator
+
+Download this repository with **Code → Download ZIP**, extract the ZIP, and open `web/index.html` in a modern browser. Keep the three files in `web/` together. No Python, account, API key, or server is required. Inputs are processed locally; the page does not send or store them.
+
+Change the five inputs and enter order-decline percentages such as `5, 10, 20`. Results update immediately. Download the comparison as CSV or save the inputs as JSON for the Python command below. Amounts use your chosen currency; use the same units throughout. The CSV keeps full calculated precision, while the screen rounds to two decimal places. Invalid or incomplete inputs hide previous results and disable downloads.
+
+### Python command
+
 Python 3.10 or later; no third-party dependencies, API keys, or network access.
 
 ```sh
 python pricing.py examples/synthetic.json
 python pricing.py examples/synthetic.json --csv scenarios.csv
-python -m unittest discover -s tests -v
+python pricing.py pricing-inputs.json
 ```
 
 Edit a copy of the example JSON to explore your own assumptions. All prices and costs must use the same currency, tax basis, and reporting period. Decline rates are fractions: 0.1 means a 10% decline. An output CSV is created only if it does not already exist.
+
+## Tests
+
+```sh
+python -m unittest discover -s tests -v
+```
+
+The optional browser-model parity tests also require Node.js. Without Node.js they are skipped; the Python tests still run. These checks compare the shared browser calculation module with Python across baseline, additional-cost, growth-required, fractional-volume, and zero/100% decline cases. They do not validate business assumptions or replace browser interaction checks.
 
 ## Example
 
