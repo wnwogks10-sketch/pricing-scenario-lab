@@ -8,9 +8,11 @@ A separate command, `valuation.py`, turns explicit cash-flow assumptions into DC
 
 ### Browser calculator
 
-Download this repository with **Code → Download ZIP**, extract the ZIP, and open `web/index.html` in a modern browser. Keep the three files in `web/` together. No Python, account, API key, or server is required. Inputs are processed locally; the page does not send or store them.
+Download this repository with **Code → Download ZIP**, extract the ZIP, and open `web/index.html` in a modern browser. Keep the files in `web/` together. No Python, account, API key, or server is required. Inputs are processed locally; the page does not send or store them.
 
 Change the five inputs and enter order-decline percentages such as `5, 10, 20`. Results update immediately. Download the comparison as CSV or save the inputs as JSON for the Python command below. Amounts use your chosen currency; use the same units throughout. The CSV keeps full calculated precision, while the screen rounds to two decimal places. Invalid or incomplete inputs hide previous results and disable downloads.
+
+Open `web/valuation.html`, or use the Valuation link at the top of either page, for the DCF calculator described in [Valuation scenarios](#valuation-scenarios). Enter cash flows and rates as comma-separated values; rates are percentages on screen. Exit multiples are optional. The downloaded inputs JSON works with `python valuation.py`.
 
 ### Python command
 
@@ -55,6 +57,7 @@ A negative maximum decline means growth is required. Expected order counts can b
 ```sh
 python valuation.py examples/valuation-synthetic.json
 python valuation.py examples/valuation-synthetic.json --csv valuation.csv
+python valuation.py valuation-inputs.json
 ```
 
 Supply year-by-year free cash flows, one or more discount rates, terminal growth rates, and net debt (negative for net cash). Optionally add exit EV/EBITDA multiples with the final-year EBITDA. For every discount rate the command values the business twice:
