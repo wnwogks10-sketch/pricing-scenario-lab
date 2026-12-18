@@ -1,0 +1,8 @@
+{
+  "free_cash_flows": [100, 110, 120, 130, 140],
+  "discount_rates": [0.09, 0.1, 0.11],
+  "terminal_growth_rates": [0.01, 0.02, 0.03],
+  "net_debt": 300,
+  "final_year_ebitda": 220,
+  "exit_multiples": [6, 7, 8]
+}

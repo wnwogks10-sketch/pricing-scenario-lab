@@ -2,6 +2,8 @@
 
 Compare a proposed price change with several order-volume assumptions. The tool reports revenue, contribution margin, and the volume needed to preserve baseline contribution after an explicitly supplied additional period cost.
 
+A separate command, `valuation.py`, turns explicit cash-flow assumptions into DCF equity-value ranges and cross-checks the two common terminal-value methods. See [Valuation scenarios](#valuation-scenarios).
+
 ## Quick start
 
 ### Browser calculator
@@ -48,9 +50,35 @@ required orders = (baseline contribution + additional period cost) / new unit co
 
 A negative maximum decline means growth is required. Expected order counts can be fractional; the tool does not round them to whole transactions. Calculations use floating-point arithmetic, not an accounting ledger.
 
+## Valuation scenarios
+
+```sh
+python valuation.py examples/valuation-synthetic.json
+python valuation.py examples/valuation-synthetic.json --csv valuation.csv
+```
+
+Supply year-by-year free cash flows, one or more discount rates, terminal growth rates, and net debt (negative for net cash). Optionally add exit EV/EBITDA multiples with the final-year EBITDA. For every discount rate the command values the business twice:
+
+- Perpetuity growth: terminal value from the final-year cash flow growing at each terminal growth rate. Each row also shows the exit multiple that this terminal value implies.
+- Exit multiple: terminal value as multiple × final-year EBITDA. Each row also shows the perpetual growth rate that this multiple implies.
+
+Comparing the implied figures is the point of the check. In the synthetic example, at a 9% discount rate a 6x exit multiple implies about -1.5% perpetual growth, while 2% growth implies about 9.3x. When the two methods disagree this much, at least one assumption needs a reason. The output also reports the share of enterprise value that comes from the terminal value.
+
+```text
+PV of explicit flows = sum(FCF_t / (1 + r)^t), end-of-year discounting
+growth terminal value = FCF_N * (1 + g) / (r - g)
+multiple terminal value = exit multiple * EBITDA_N
+enterprise value = PV of explicit flows + terminal value / (1 + r)^N
+equity value = enterprise value - net debt
+implied exit multiple = growth terminal value / EBITDA_N
+implied growth = (multiple terminal value * r - FCF_N) / (multiple terminal value + FCF_N)
+```
+
+Every discount rate must exceed every growth rate, and the final-year cash flow must be positive; earlier years may be negative. Missing inputs are rejected rather than defaulted. All example figures are synthetic and unit-free. This command does not forecast cash flows, estimate a discount rate, or adjust for mid-year timing, taxes on a sale, or working-capital pegs; it shows how sensitive a value is to the assumptions you supply.
+
 ## Scope
 
-This is a scenario calculator, not a demand forecast or valuation model. It does not estimate probabilities, cash flow, EBITDA, net income, taxes, refunds, or working capital. Unit variable cost is held constant, all modeled orders receive the proposed price, and baseline and proposed unit contributions must be positive. Fixed baseline costs are not modeled. An error-free run does not validate the assumptions.
+The pricing command is a scenario calculator, not a demand forecast. It does not estimate probabilities, cash flow, EBITDA, net income, taxes, refunds, or working capital. Unit variable cost is held constant, all modeled orders receive the proposed price, and baseline and proposed unit contributions must be positive. Fixed baseline costs are not modeled. An error-free run does not validate the assumptions.
 
 ## Origin and contribution
 
