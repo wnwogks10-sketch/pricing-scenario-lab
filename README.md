@@ -8,7 +8,9 @@ A separate command, `valuation.py`, turns explicit cash-flow assumptions into DC
 
 ### Browser calculator
 
-Download this repository with **Code → Download ZIP**, extract the ZIP, and open `web/index.html` in a modern browser. Keep the files in `web/` together. No Python, account, API key, or server is required. Inputs are processed locally; the page does not send or store them.
+Use it online without downloading: [price calculator](https://wnwogks10-sketch.github.io/pricing-scenario-lab/web/index.html) · [valuation calculator](https://wnwogks10-sketch.github.io/pricing-scenario-lab/web/valuation.html). The pages run entirely in your browser; inputs are not sent anywhere.
+
+To run it offline, download this repository with **Code → Download ZIP**, extract the ZIP, and open `web/index.html` in a modern browser. Keep the files in `web/` together. No Python, account, API key, or server is required. Inputs are processed locally; the page does not send or store them.
 
 Change the five inputs and enter order-decline percentages such as `5, 10, 20`. Results update immediately. Download the comparison as CSV or save the inputs as JSON for the Python command below. Amounts use your chosen currency; use the same units throughout. The CSV keeps full calculated precision, while the screen rounds to two decimal places. Invalid or incomplete inputs hide previous results and disable downloads.
 
