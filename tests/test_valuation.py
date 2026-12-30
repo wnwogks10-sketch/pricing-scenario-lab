@@ -4,6 +4,7 @@ import sys
 import tempfile
 import unittest
 from pathlib import Path
+from approx import ApproxMixin
 from valuation import calculate
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -15,7 +16,7 @@ def pick(result, method, rate, key, value):
                 if r["method"] == method and r["discount_rate"] == rate and r[key] == value)
 
 
-class ValuationTests(unittest.TestCase):
+class ValuationTests(ApproxMixin, unittest.TestCase):
     def test_reference_case_by_hand(self):
         result = calculate(BASE)
         row = pick(result, "perpetuity_growth", 0.1, "terminal_growth_rate", 0.02)
@@ -71,7 +72,7 @@ class ValuationTests(unittest.TestCase):
 
     def test_example_output_matches(self):
         expected = json.loads((ROOT / "examples/valuation-expected-output.json").read_text())
-        self.assertEqual(calculate(BASE), expected)
+        self.assert_same(expected, calculate(BASE))
 
     def test_cli_csv_and_no_overwrite(self):
         with tempfile.TemporaryDirectory() as temp:

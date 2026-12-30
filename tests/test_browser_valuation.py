@@ -3,6 +3,7 @@ from pathlib import Path
 import shutil
 import subprocess
 import unittest
+from approx import ApproxMixin
 from valuation import calculate
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -16,21 +17,7 @@ def run(cases):
 
 
 @unittest.skipUnless(shutil.which('node'), 'Node is needed only for browser/Python parity tests')
-class BrowserValuationTests(unittest.TestCase):
-    def assert_same(self, expected, actual):
-        if isinstance(expected, dict):
-            self.assertEqual(set(expected), set(actual))
-            for key in expected:
-                self.assert_same(expected[key], actual[key])
-        elif isinstance(expected, list):
-            self.assertEqual(len(expected), len(actual))
-            for a, b in zip(expected, actual):
-                self.assert_same(a, b)
-        elif isinstance(expected, float):
-            self.assertAlmostEqual(expected, actual, places=9)
-        else:
-            self.assertEqual(expected, actual)
-
+class BrowserValuationTests(ApproxMixin, unittest.TestCase):
     def test_python_parity(self):
         cases = [BASE, NO_MULTIPLES, dict(BASE, net_debt=-150), dict(BASE, free_cash_flows=[-50, 20, 80]),
                  dict(BASE, discount_rates=[0.08], terminal_growth_rates=[0.0], exit_multiples=[0, 12])]
